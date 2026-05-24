@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SF 맛집·카페 144</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b;--s1:#111113;--s2:#18181c;
+  --border:#2d2d34;--border2:#3a3a44;
+  --text:#e8e8f0;--dim:#5a5a6e;--mid:#9090a8;
+  --gold:#c9a84c;--gold2:#8a6020;
+  --green:#5a9e7a;--red:#cc5555;
+  --star5:#f5d680;--star4:#c9a84c;--star3:#666650;--star2:#3a3a44;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
+.header{padding:36px 40px 28px;border-bottom:1px solid var(--border);background:linear-gradient(160deg,#111115,#0d0d10 60%,#12100a);}
+.header-eye{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.header h1{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;color:#fff;line-height:1;margin-bottom:6px;}
+.header-sub{color:var(--mid);font-size:.8rem;margin-bottom:16px;}
+.header-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.ht{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:.65rem;font-weight:500;border:1px solid;white-space:nowrap;}
+.ht-bib{background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.3);color:var(--gold);}
+.ht-star{background:rgba(245,214,128,.08);border-color:rgba(245,214,128,.2);color:var(--star5);}
+.ht-hot{background:rgba(200,80,60,.1);border-color:rgba(200,80,60,.25);color:#e07060;}
+.ht-local{background:rgba(90,158,122,.1);border-color:rgba(90,158,122,.25);color:var(--green);}
+.ht-hip{background:rgba(140,90,200,.1);border-color:rgba(140,90,200,.25);color:#b080e8;}
+
+.filters{padding:12px 40px;background:var(--s1);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;position:sticky;top:0;z-index:200;}
+.fg{display:flex;flex-direction:column;gap:3px;}
+.fl{font-size:.58rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);}
+.ms{position:relative;}
+.ms-btn{display:flex;align-items:center;gap:5px;padding:5px 10px;min-width:130px;border:1px solid var(--border);border-radius:4px;background:var(--s2);color:var(--mid);font-size:.73rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:border-color .15s;white-space:nowrap;}
+.ms-btn:hover,.ms-btn.active{border-color:var(--gold);color:var(--text);}
+.ms-btn .arr{margin-left:auto;font-size:.52rem;transition:transform .15s;}
+.ms-btn.open .arr{transform:rotate(180deg);}
+.ms-badge{background:var(--gold);color:#0d0d0f;font-size:.58rem;font-weight:700;padding:1px 5px;border-radius:8px;}
+.ms-dd{position:absolute;top:calc(100% + 4px);left:0;min-width:190px;max-height:260px;overflow-y:auto;background:var(--s2);border:1px solid var(--border2);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:300;display:none;}
+.ms-dd.open{display:block;}
+.ms-dd::-webkit-scrollbar{width:4px;}
+.ms-dd::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.ms-opt{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;font-size:.73rem;color:var(--mid);border-bottom:1px solid rgba(45,45,52,.4);transition:background .1s;}
+.ms-opt:last-child{border-bottom:none;}
+.ms-opt:hover{background:rgba(201,168,76,.06);color:var(--text);}
+.ms-opt.sel{color:var(--gold);}
+.ms-chk{width:12px;height:12px;border:1px solid var(--border2);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.52rem;}
+.ms-opt.sel .ms-chk{background:var(--gold);border-color:var(--gold);color:#0d0d0f;}
+.ms-clr{padding:6px 12px;font-size:.65rem;color:var(--dim);cursor:pointer;border-top:1px solid var(--border);text-align:right;}
+.ms-clr:hover{color:var(--gold);}
+.star-btns{display:flex;gap:5px;}
+.sb{padding:4px 8px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--dim);font-size:.68rem;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.sb:hover,.sb.on{border-color:var(--gold);color:var(--gold);}
+.search-wrap{margin-left:auto;align-self:flex-end;}
+.si{padding:6px 12px;border-radius:4px;border:1px solid var(--border);background:var(--s2);color:var(--text);font-size:.73rem;font-family:'DM Sans',sans-serif;outline:none;width:200px;transition:border-color .15s;}
+.si:focus{border-color:var(--gold2);}
+.si::placeholder{color:var(--dim);}
+.reset-btn{align-self:flex-end;padding:5px 10px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--dim);font-size:.68rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.reset-btn:hover{color:var(--text);}
+.stats{padding:8px 40px;font-size:.7rem;color:var(--dim);border-bottom:1px solid var(--border);background:var(--s1);}
+.stats b{color:var(--gold);}
+.content{padding:16px 40px 60px;}
+.section{margin-bottom:24px;}
+.sec-hdr{display:flex;align-items:center;gap:8px;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--border);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:#fff;}
+.sec-cnt{margin-left:auto;font-size:.62rem;color:var(--dim);background:var(--s2);padding:2px 8px;border-radius:10px;}
+.tbl{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead th{text-align:left;padding:6px 9px;font-size:.58rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody tr{border-bottom:1px solid rgba(45,45,52,.4);transition:background .1s;}
+tbody tr:hover{background:var(--s2);}
+td{padding:8px 9px;vertical-align:middle;}
+.td-name{font-size:.83rem;font-weight:500;color:#fff;min-width:130px;}
+.td-menu{font-size:.7rem;color:var(--gold);min-width:160px;line-height:1.4;}
+.td-memo{font-size:.68rem;color:var(--mid);min-width:140px;line-height:1.4;}
+.td-price{font-size:.7rem;color:var(--green);white-space:nowrap;}
+.td-g{font-size:.72rem;white-space:nowrap;}
+.loc2t{display:inline-block;padding:1px 6px;border-radius:2px;font-size:.6rem;background:var(--s2);color:var(--mid);border:1px solid var(--border);white-space:nowrap;}
+.warn{font-size:.58rem;color:#e07060;margin-left:3px;}
+.popup-tag{font-size:.58rem;color:#80a0e0;margin-left:3px;}
+.stars{display:flex;gap:1px;}
+.s{font-size:.72rem;}
+.tag{display:inline-block;padding:1px 5px;border-radius:2px;font-size:.58rem;font-weight:700;margin:1px;white-space:nowrap;border:1px solid;}
+.tag-bib{background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.3);color:var(--gold);}
+.tag-star{background:rgba(245,214,128,.08);border-color:rgba(245,214,128,.2);color:var(--star5);}
+.tag-hot{background:rgba(200,80,60,.1);border-color:rgba(200,80,60,.25);color:#e07060;}
+.tag-local{background:rgba(90,158,122,.1);border-color:rgba(90,158,122,.25);color:var(--green);}
+.tag-hip{background:rgba(140,90,200,.1);border-color:rgba(140,90,200,.25);color:#b080e8;}
+.ct{display:inline-block;padding:1px 5px;border-radius:2px;font-size:.57rem;margin:1px;white-space:nowrap;border:1px solid;}
+.ct-f{background:rgba(80,130,200,.1);border-color:rgba(80,130,200,.25);color:#80a8d8;}
+.ct-c{background:rgba(200,140,60,.08);border-color:rgba(200,140,60,.2);color:#d0a860;}
+.no-r{text-align:center;padding:60px;color:var(--dim);}
+.map-btn{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 7px;border-radius:3px;font-size:.6rem;font-weight:600;
+  background:rgba(66,133,244,.12);border:1px solid rgba(66,133,244,.3);
+  color:#6aa3f5;text-decoration:none;white-space:nowrap;
+  transition:background .15s;cursor:pointer;
+}
+.map-btn:hover{background:rgba(66,133,244,.25);color:#90bbff;}
+
+@media(max-width:800px){
+  .header,.filters,.content,.stats{padding-left:14px;padding-right:14px;}
+  .search-wrap{width:100%;margin-left:0;}
+  .si{width:100%;}
+  td:nth-child(n+7),th:nth-child(n+7){display:none;}
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-eye">San Francisco Food &amp; Café Guide</div>
+  <h1>SF 맛집·카페 144</h1>
+  <div class="header-sub">형태 × 문화권 × 우선순위 — 현지 검증, 폐업 제거 완료 (2026.05 기준)</div>
+  <div class="header-tags">
+    <span class="ht ht-bib">🌟 빕구르망</span>
+    <span class="ht ht-star">⭐ 미슐랭스타</span>
+    <span class="ht ht-hot">🔥 최근뜨는곳</span>
+    <span class="ht ht-local">🏠 현지인맛집</span>
+    <span class="ht ht-hip">💈 힙플</span>
+    <span style="font-size:.65rem;color:var(--dim);align-self:center;margin-left:4px">💰 3인 세금·팁 포함</span>
+  </div>
+</div>
+<div class="filters" id="filters">
+  <div class="fg"><span class="fl">별점</span>
+    <div class="star-btns">
+      <button class="sb" data-s="5">★★★★★</button>
+      <button class="sb" data-s="4">★★★★</button>
+      <button class="sb" data-s="3">★★★</button>
+      <button class="sb" data-s="2">★★</button>
+    </div>
+  </div>
+  <div class="fg"><span class="fl">태그</span><div class="ms" id="ms-tag"><div class="ms-btn" id="btn-tag" onclick="toggleDD('tag')"><span id="lbl-tag">전체</span><span class="arr">▼</span></div><div class="ms-dd" id="dd-tag"></div></div></div>
+  <div class="fg"><span class="fl">형태</span><div class="ms" id="ms-form"><div class="ms-btn" id="btn-form" onclick="toggleDD('form')"><span id="lbl-form">전체</span><span class="arr">▼</span></div><div class="ms-dd" id="dd-form"></div></div></div>
+  <div class="fg"><span class="fl">문화권</span><div class="ms" id="ms-cult"><div class="ms-btn" id="btn-cult" onclick="toggleDD('cult')"><span id="lbl-cult">전체</span><span class="arr">▼</span></div><div class="ms-dd" id="dd-cult"></div></div></div>
+  <div class="fg"><span class="fl">1차 구역</span><div class="ms" id="ms-loc1"><div class="ms-btn" id="btn-loc1" onclick="toggleDD('loc1')"><span id="lbl-loc1">전체</span><span class="arr">▼</span></div><div class="ms-dd" id="dd-loc1"></div></div></div>
+  <div class="fg"><span class="fl">2차 동네</span><div class="ms" id="ms-loc2"><div class="ms-btn" id="btn-loc2" onclick="toggleDD('loc2')"><span id="lbl-loc2">전체</span><span class="arr">▼</span></div><div class="ms-dd" id="dd-loc2"></div></div></div>
+  <button class="reset-btn" onclick="resetAll()">↺ 초기화</button>
+  <div class="search-wrap"><input class="si" placeholder="🔍 검색…" oninput="doSearch(this.value)"></div>
+</div>
+<div class="stats">표시 <b id="cs">0</b>개 / 전체 <b id="ct">0</b>개</div>
+<div class="content" id="content"></div>
+<script>
+const D=[
+{n:'Fieldwork Brewing China Basin',tg:['🏠현지인맛집','💈힙플'],fo:['🍺브루어리·바'],cu:['🇺🇸미국식'],st:5,mn:'헤페바이젠, 헤이지IPA, 계절 탭 맥주',g:4.5,p:'$60~90',l1:'① 미션베이·소마',l2:'미션베이',m:'숙소 도보 5분, SF 로컬 브루어리 문화 체험'},
+{n:'Plow',tg:['🏠현지인맛집'],fo:['🥚브런치·아침'],cu:['🇺🇸미국식'],st:4,mn:'레몬 리코타 팬케이크, 더 플로우',g:4.4,p:'$75~110',l1:'① 미션베이·소마',l2:'포트레로힐',m:'SF 브런치 성지, 웨이팅 30~60분'},
+{n:'Piccino',tg:['🏠현지인맛집','💈힙플'],fo:['🍕피자','🍽정식·코스'],cu:['🇮🇹이탈리안'],st:3,mn:'나폴리 피자, 파스타, 에스프레소 네그로니',g:4.4,p:'$90~130',l1:'① 미션베이·소마',l2:'도그패치',m:'노란 건물 캘리포니안-이탈리안'},
+{n:'Besharam',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍽정식·코스'],cu:['🌏아시안퓨전'],st:3,mn:'챗, 채소 중심 플레이트, 계절 달',g:4.5,p:'$90~120',l1:'① 미션베이·소마',l2:'도그패치',m:'구자라티 요리+캘리포니아 식재료'},
+{n:'Sightglass Coffee SoMa',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:5,mn:'싱글오리진 에스프레소, 콜드브루, 브라운버터미소 라떼',g:4.4,p:'$30~45',l1:'① 미션베이·소마',l2:'소마',m:'SF 3대 로스터리, 2층 창고 개조'},
+{n:'Miller & Lux',tg:['🔥최근뜨는곳'],fo:['🥩고기요리'],cu:['🇺🇸미국식'],st:2,mn:'드라이에이지드 립아이, 테이블사이드 시저샐러드',g:4.5,p:'$250~350',l1:'① 미션베이·소마',l2:'미션베이',m:'SF 특색 약함, 스페셜 디너 옵션'},
+{n:'Okane',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🍷바·음료','🍽정식·코스'],cu:['🇯🇵일식'],st:4,mn:'그릴드 스퀴드, 크리스피 치킨스킨, 야키토리 모둠',g:4.4,p:'$120~180',l1:'① 미션베이·소마',l2:'소마',m:'빕구르망, 소마 이자카야'},
+{n:'Che Fico Thrive City',tg:['🔥최근뜨는곳','🏠현지인맛집'],fo:['🍕피자','🍽정식·코스'],cu:['🇮🇹이탈리안'],st:3,mn:'수제 파스타, 나폴리 피자, 이탈리안 치즈 플레이트',g:4.3,p:'$120~160',l1:'① 미션베이·소마',l2:'미션베이',m:'워리어스 아레나 옆, 분점'},
+{n:'Dogpatch Saloon',tg:['🏠현지인맛집'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:2,mn:'크래프트맥주, 부르봉 칵테일, 버거',g:4.2,p:'$40~70',l1:'① 미션베이·소마',l2:'도그패치',m:'강아지 환영, 동네 다이브바'},
+{n:'Benu',tg:['⭐미슐랭스타'],fo:['🍽정식·코스'],cu:['🌏아시안퓨전'],st:5,mn:'천년 메추리알, 랍스터 코랄+해삼, 시즈널 코스',g:4.8,p:'$600~900',l1:'② 다운타운 코어',l2:'소마',m:'미슐랭 3스타, 예약 6~8주 전 Tock'},
+{n:'Californios',tg:['⭐미슐랭스타'],fo:['🍽정식·코스'],cu:['🇲🇽멕시칸'],st:5,mn:'옥수수 토르티야 타코, 던지니스 크랩 미니 토르타',g:4.7,p:'$600~750',l1:'② 다운타운 코어',l2:'소마',m:'미국 유일 미슐랭 2스타 멕시칸'},
+{n:'Yank Sing',tg:['🏠현지인맛집'],fo:['🥟만두·딤섬'],cu:['🇨🇳중식'],st:4,mn:'하갈, 슈마이, 로스트포크번, XO소스 새우 덤플링',g:4.3,p:'$90~130',l1:'② 다운타운 코어',l2:'소마',m:'카트 서비스 정통 광둥 딤섬'},
+{n:'City View Restaurant',tg:['🏠현지인맛집'],fo:['🥟만두·딤섬'],cu:['🇨🇳중식'],st:3,mn:'하갈, 탕수 갈비, 찐 계란 타르트',g:4.2,p:'$60~90',l1:'② 다운타운 코어',l2:'차이나타운',m:'차이나타운 현지인 딤섬'},
+{n:"Hon's Wun-Tun House",tg:['🏠현지인맛집'],fo:['🍜면류'],cu:['🇨🇳중식'],st:3,mn:'완탕 수프, 로스트 포크 완탕면',g:4.1,p:'$40~60',l1:'② 다운타운 코어',l2:'차이나타운',m:'수십년 역사 차이나타운 소울푸드'},
+{n:'Pacific Cocktail Haven',tg:['💈힙플','🏠현지인맛집'],fo:['🍷바·음료'],cu:['🌏아시안퓨전'],st:5,mn:'아시아-태평양 재료 시그니처 칵테일, 유자 에이전트',g:4.6,p:'$80~120',l1:'② 다운타운 코어',l2:'유니언스퀘어',m:'아시안 재료 크리에이티브 칵테일 SF Only'},
+{n:'Trestle',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'3코스 $45 고정메뉴, 제철 파스타, 로스트 치킨',g:4.5,p:'$150~200',l1:'② 다운타운 코어',l2:'파이낸셜',m:'빕구르망, FiDi 가성비 최고'},
+{n:'Maison Nico',tg:['💈힙플','🔥최근뜨는곳'],fo:['🍔버거·샌드위치'],cu:['🇫🇷프렌치'],st:4,mn:'잠봉뵈르 바게트, 크루아상, 라클렛 멜트',g:4.7,p:'$30~50',l1:'② 다운타운 코어',l2:'파이낸셜',m:'FiDi 숨은 명소, 파리 스타일 샌드위치'},
+{n:'R&G Lounge',tg:['🏠현지인맛집'],fo:['🐟씨푸드','🍽정식·코스'],cu:['🇨🇳중식'],st:4,mn:'솔트앤페퍼 던지니스 크랩, 비프 찬 누들',g:4.3,p:'$100~150',l1:'② 다운타운 코어',l2:'차이나타운',m:'1985년 개업 정통 광둥 요리'},
+{n:'Cafe de la Presse',tg:['🏠현지인맛집'],fo:['🥚브런치·아침'],cu:['🇫🇷프렌치'],st:2,mn:'에그 베네딕트, 크로크무슈, 카페 오레',g:4.2,p:'$90~130',l1:'② 다운타운 코어',l2:'유니언스퀘어',m:'파리지앵 분위기, SF 특색 약함'},
+{n:'Elaichi Co.',tg:['🔥최근뜨는곳','💈힙플'],fo:['☕카페·디저트'],cu:['🌍중동·지중해'],st:3,mn:'마살라 차이, 로즈 카르다몸 차이, 피스타치오 로프',g:4.5,p:'$25~40',l1:'② 다운타운 코어',l2:'소마',m:'SF 최초 차이 전문 카페 2026 신규'},
+{n:'Zuni Cafe',tg:['🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:5,mn:'벽돌오븐 로스트 치킨(2인), 굴 모둠, 카이저롤+버터',g:4.5,p:'$150~200',l1:'② 다운타운 코어',l2:'헤이즈밸리',m:'1979년 개업 SF 아이콘, SF 최고 단일메뉴'},
+{n:'House of Prime Rib',tg:['🏠현지인맛집'],fo:['🥩고기요리'],cu:['🇺🇸미국식'],st:5,mn:'킹헨리 컷 프라임립 테이블사이드 카빙, 요크셔 푸딩',g:4.6,p:'$180~250',l1:'② 다운타운 코어',l2:'노브힐',m:'1940년대 올드스쿨, 2026 제임스비어드 수상, 예약 필수'},
+{n:'Rich Table',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'사딘 칩+오닌 딥, 리코타 덤플링, 시즌 파스타',g:4.6,p:'$150~220',l1:'② 다운타운 코어',l2:'헤이즈밸리',m:'이노베이티브 캘리포니안, SF 크로니클 2025 Top3'},
+{n:'RT Bistro',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:3,mn:'비프 타르타르+완톤칩, 로티세리 치킨',g:4.5,p:'$120~180',l1:'② 다운타운 코어',l2:'헤이즈밸리',m:'Rich Table 팀 신규, Rich Table 있으면 굳이'},
+{n:'Birdsong',tg:['⭐미슐랭스타'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:3,mn:'덕 컨피, 계절 테이스팅 코스, 와인 페어링',g:4.7,p:'$400~600',l1:'② 다운타운 코어',l2:'소마',m:'미슐랭 2스타, 예산 남으면'},
+{n:'Blue Bottle Coffee 헤이즈밸리',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'뉴올리언스 아이스드 커피, 블루보틀 라떼',g:4.4,p:'$25~40',l1:'② 다운타운 코어',l2:'헤이즈밸리',m:'블루보틀 SF 발상지 1호점'},
+{n:'Tadich Grill',tg:['🏠현지인맛집'],fo:['🐟씨푸드','🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'씨오피노, 던지니스 크랩, 프라임립',g:4.2,p:'$120~170',l1:'② 다운타운 코어',l2:'파이낸셜',m:'1849년 개업 캘리포니아 최고(最古) 레스토랑'},
+{n:'Restaurant Naides',tg:['🔥최근뜨는곳','⭐미슐랭스타'],fo:['🍽정식·코스'],cu:['🌎기타'],st:4,mn:'시니강 인스파이어드 13코스, 아도보 덕',g:4.7,p:'$400~600',l1:'② 다운타운 코어',l2:'파이낸셜',m:'2026 미슐랭 신규, SF 유일 필리핀 파인다이닝'},
+{n:'Pork Store Cafe',tg:['🏠현지인맛집'],fo:['🥚브런치·아침'],cu:['🇺🇸미국식'],st:2,mn:'그리지 아침 플레이트, 에그 스크램블, 베이컨&해시',g:4.2,p:'$50~75',l1:'② 다운타운 코어',l2:'헤이즈밸리',m:'올드스쿨 다이너, SF 특색 약함'},
+{n:'Hog Island Oyster Bar',tg:['🏠현지인맛집'],fo:['🐟씨푸드'],cu:['🇺🇸미국식'],st:4,mn:'하프쉘 굴, 미뇨넷 소스, 굴 구이',g:4.4,p:'$100~150',l1:'③ 워터프론트',l2:'임바카데로',m:'페리빌딩+베이뷰, SF 굴 문화'},
+{n:'Swan Oyster Depot',tg:['🏠현지인맛집'],fo:['🐟씨푸드'],cu:['🇺🇸미국식'],st:5,mn:'던지니스 크랩 칵테일, 굴, 새우 루이 샐러드',g:4.7,p:'$100~150',l1:'③ 워터프론트',l2:'노브힐',m:'세계 셰프들 SF 오면 첫 방문, 18석 노예약'},
+{n:'Boudin Bakery',tg:['🏠현지인맛집'],fo:['🍔버거·샌드위치','☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'클램차우더 인 브레드볼, 사워도우 로프',g:4.2,p:'$50~80',l1:'③ 워터프론트',l2:'피셔맨스워프',m:'1849년 원조 SF 사워도우, SF 상징 음식'},
+{n:'Bix',tg:['💈힙플','🏠현지인맛집'],fo:['🍷바·음료','🍽정식·코스'],cu:['🇺🇸미국식'],st:5,mn:'씨푸드 타워, 스테이크 타르타르, 재즈 라이브+클래식 칵테일',g:4.5,p:'$150~220',l1:'③ 워터프론트',l2:'파이낸셜',m:'FiDi 골목 재즈 수퍼클럽 SF Only'},
+{n:'Arquet',tg:['🔥최근뜨는곳','⭐미슐랭스타'],fo:['🍽정식·코스'],cu:['🇲🇽멕시칸','🇺🇸미국식'],st:4,mn:'사워도우 파 토르티야, 던지니스크랩 미니 토르타',g:4.5,p:'$150~200',l1:'③ 워터프론트',l2:'임바카데로',m:'2025 오픈, 임바카데로 워터프론트'},
+{n:'Fog Harbor Fish House',tg:['🏠현지인맛집'],fo:['🐟씨푸드'],cu:['🇺🇸미국식'],st:2,mn:'던지니스 크랩 루이, 씨오피노, 클램차우더',g:4.4,p:'$120~170',l1:'③ 워터프론트',l2:'피어39',m:'피어39 뷰, 관광지 느낌'},
+{n:'Buena Vista Cafe',tg:['🏠현지인맛집'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:4,mn:'아이리시 커피 (미국 최초 재현), 에그베네딕트',g:4.3,p:'$70~100',l1:'③ 워터프론트',l2:'피셔맨스워프',m:'1952년 미국 최초 아이리시 커피 SF Only'},
+{n:'Crab House at Pier 39',tg:['🏠현지인맛집'],fo:['🐟씨푸드'],cu:['🇺🇸미국식'],st:2,mn:'던지니스 크랩 스페셜, 크랩케이크',g:4.2,p:'$130~180',l1:'③ 워터프론트',l2:'피어39',m:'관광지, 비슷한 씨푸드 더 좋은 곳 많음'},
+{n:'The Anchovy Bar',tg:['🔥최근뜨는곳','💈힙플'],fo:['🐟씨푸드','🍷바·음료'],cu:['🇺🇸미국식'],st:4,mn:'멸치 8종 플레이트, 굴 모둠, 샴페인 페어링',g:4.5,p:'$100~150',l1:'③ 워터프론트',l2:'필모어',m:'멸치 전문 바 SF Only, State Bird 팀'},
+{n:'Cotogna',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🍕피자','🍽정식·코스'],cu:['🇮🇹이탈리안'],st:4,mn:'우드파이어 로스트 치킨, 리가토니, 피자 비앙카',g:4.6,p:'$150~200',l1:'④ 노스SF',l2:'노스비치',m:'빕구르망, 노스비치 최고 이탈리안'},
+{n:'Caffe Trieste',tg:['🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇮🇹이탈리안'],st:4,mn:'에스프레소, 카푸치노, 아몬드 크루아상',g:4.4,p:'$20~35',l1:'④ 노스SF',l2:'노스비치',m:'1956년 개업 비트 성지',w:true},
+{n:'April Jean',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:4,mn:'파이크러스트 칵테일, 보태니컬 시그니처',g:4.5,p:'$80~120',l1:'④ 노스SF',l2:'노스비치',m:'펀 보태니컬 칵테일, 미드센추리 분위기'},
+{n:'Flores',tg:['🌟빕구르망','🔥최근뜨는곳'],fo:['🍽정식·코스','🌮타코·부리토'],cu:['🇲🇽멕시칸'],st:4,mn:'치킨 엔칠라다, 메스칼 마가리타',g:4.5,p:'$100~140',l1:'④ 노스SF',l2:'마리나',m:'빕구르망, 마리나 모던 멕시칸'},
+{n:"Brenda's French Soul Food",tg:['🏠현지인맛집'],fo:['🥚브런치·아침'],cu:['🇺🇸미국식'],st:4,mn:'베녜+초콜릿소스, 새우&그리츠, 크레올 에그베네딕트',g:4.5,p:'$70~100',l1:'④ 노스SF',l2:'텐더로인',m:'뉴올리언스-SF 퓨전, 오픈 전 1시간 줄'},
+{n:"Smuggler's Cove",tg:['💈힙플','🏠현지인맛집'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:4,mn:'1300종 럼 기반 칵테일, 데드 래빗 펀치',g:4.5,p:'$90~130',l1:'④ 노스SF',l2:'헤이즈밸리',m:'세계 베스트 티키바 3층, SF Only 바 문화'},
+{n:'Routier',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🇫🇷프렌치'],st:4,mn:'뮬 홍합, 스테이크 프리트, 크렘 브륄레',g:4.5,p:'$130~180',l1:'④ 노스SF',l2:'러시안힐',m:'빕구르망, 러시안힐 파리지앵 비스트로'},
+{n:'Early to Rise',tg:['🔥최근뜨는곳','💈힙플'],fo:['🥚브런치·아침'],cu:['🇺🇸미국식'],st:4,mn:'던지니스 크랩 에그스 스팅슨, 챌라 프렌치토스트',g:4.6,p:'$80~110',l1:'④ 노스SF',l2:'노파',m:'미슐랭 출신 셰프, NoPa 브런치 핫플'},
+{n:"Mama's on Washington Square",tg:['🏠현지인맛집'],fo:['🥚브런치·아침'],cu:['🇺🇸미국식'],st:3,mn:'프렌치토스트, 몬테크리스토 샌드위치',g:4.5,p:'$70~100',l1:'④ 노스SF',l2:'노스비치',m:'Time지 추천, 웨이팅 길고 비슷한 브런치 많음'},
+{n:'Saint Frank Coffee',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'싱글오리진 에스프레소, 플랫화이트, 시즌 라떼',g:4.5,p:'$25~40',l1:'④ 노스SF',l2:'러시안힐',m:'Daily Meal 미국 3대 커피숍'},
+{n:'Warming Hut',tg:['🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:3,mn:'드립커피, 클램차우더, 샌드위치',g:4.3,p:'$30~50',l1:'④ 노스SF',l2:'마리나·프레시디오',m:'크리시필드 골든게이트 뷰 카페, 음식 평범'},
+{n:"Tony's Pizza Napoletana",tg:['🏠현지인맛집'],fo:['🍕피자'],cu:['🇮🇹이탈리안'],st:4,mn:'마르게리타 STG, 우드파이어 피자, 디트로이트 스타일',g:4.4,p:'$80~120',l1:'④ 노스SF',l2:'노스비치',m:'월드 피자 챔피언십 수상, 노스비치 아이콘'},
+{n:"Minnie Bell's Soul Movement",tg:['🔥최근뜨는곳','🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'프라이드 치킨, 와플, 잠발라야',g:4.5,p:'$80~120',l1:'④ 노스SF',l2:'필모어',m:'Bon Appétit 2025 베스트 뉴 레스토랑'},
+{n:'Atelier Crenn',tg:['⭐미슐랭스타'],fo:['🍽정식·코스'],cu:['🇫🇷프렌치'],st:4,mn:'12~16코스, 씨우르친 커스터드, 밀크&허니 디저트',g:4.8,p:'$1100~1300',l1:'④ 노스SF',l2:'마리나',m:'미슐랭 3스타, 예약 6~8주 전 Tock'},
+{n:'Quince',tg:['⭐미슐랭스타'],fo:['🍽정식·코스'],cu:['🇮🇹이탈리안'],st:3,mn:'이탈리안-캘리포니안 8~10코스, 손수제 파스타',g:4.8,p:'$900~1200',l1:'④ 노스SF',l2:'파이낸셜',m:'미슐랭 3스타, Atelier Crenn·Benu 우선'},
+{n:'Wrecking Ball Coffee',tg:['🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:3,mn:'하우스 블렌드 에스프레소, 시즌 드링크',g:4.4,p:'$25~40',l1:'④ 노스SF',l2:'카우할로우',m:'카우할로우 스페셜티 카페, 우선순위 낮음'},
+{n:'Ju-Ni',tg:['⭐미슐랭스타','💈힙플'],fo:['🍽정식·코스'],cu:['🇯🇵일식'],st:4,mn:'18코스 오마카세 $165, 쓰키지 생선, 1대4 셰프 비율',g:4.7,p:'$500~600',l1:'④ 노스SF',l2:'노파',m:'미슐랭 1스타, 12석 스시 카운터'},
+{n:'Saison',tg:['⭐미슐랭스타'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:3,mn:'오픈파이어 조리 코스, 계절 해산물',g:4.7,p:'$900~1200',l1:'④ 노스SF',l2:'소마',m:'미슐랭 2스타, 가격 대비 다른 곳 우선'},
+{n:'Acquerello',tg:['⭐미슐랭스타','🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🇮🇹이탈리안'],st:3,mn:'화이트 트러플 타야린, 리조토 밀라네제',g:4.7,p:'$300~450',l1:'④ 노스SF',l2:'노브힐',m:'미슐랭 2스타, 이탈리안 중 우선순위 낮음'},
+{n:'Key Klub',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:4,mn:'덕 리버 무스 프렌치토스트, 더블패티 버거, 타코',g:4.5,p:'$90~130',l1:'④ 노스SF',l2:'로어노브힐',m:'SF 최고 바 푸드 메뉴, 내추럴와인+바 푸드'},
+{n:"Moe'z Bar",tg:['🔥최근뜨는곳','💈힙플'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:3,mn:'플레이밍 모 칵테일, 더프 맥주, Squishee',g:4.4,p:'$70~100',l1:'④ 노스SF',l2:'로어노브힐',m:'심슨 테마 팝업',pp:true},
+{n:'Nari',tg:['⭐미슐랭스타','🔥최근뜨는곳'],fo:['🍽정식·코스'],cu:['🌏아시안퓨전'],st:4,mn:'타이 계절 테이스팅 코스, 크루아산 오이스터',g:4.7,p:'$250~350',l1:'④ 노스SF',l2:'마리나',m:'미슐랭 2스타 타이, 여성셰프 SF Only'},
+{n:'Tartine Bakery',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:5,mn:'컨트리 브레드, 크루아상, 오픈페이스 타르틴',g:4.5,p:'$40~60',l1:'⑤ 센트럴',l2:'미션',m:'SF 최고 사워도우, 오후 4시 갓구운빵 SF Only'},
+{n:'Tartine Manufactory',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트','🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'잉글리시 머핀 브런치 플레이트, 냉훈 연어 타르틴',g:4.4,p:'$90~130',l1:'⑤ 센트럴',l2:'미션',m:'베이커리+카페+바 복합, Tartine Bakery 있으면 굳이'},
+{n:'Nopa',tg:['🏠현지인맛집','💈힙플'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'우드파이어 포크 찹, 계절 피자, 포크 미트볼',g:4.4,p:'$130~180',l1:'⑤ 센트럴',l2:'헤이즈밸리',m:'현지인 최애, 우드파이어, SF 다이닝 정수'},
+{n:'State Bird Provisions',tg:['⭐미슐랭스타','💈힙플'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'기니헨 덤플링+브로스, 프라이드 블랙코드 타마리버터',g:4.6,p:'$150~200',l1:'⑤ 센트럴',l2:'필모어',m:'미슐랭 1스타, 딤섬 카트 방식 SF Only'},
+{n:'Kin Khao',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🌏아시안퓨전'],st:3,mn:'팟씨유, 카오소이, 타이식 라프',g:4.4,p:'$100~140',l1:'⑤ 센트럴',l2:'유니언스퀘어',m:'빕구르망, Farmhouse Kitchen과 겹침'},
+{n:'Best Boy Electric',tg:['🔥최근뜨는곳','💈힙플'],fo:['☕카페·디저트'],cu:['🇯🇵일식'],st:4,mn:'오키나와 흑설탕 라떼, 블랙 세서미 말차, 아이스 호지차',g:4.6,p:'$30~45',l1:'⑤ 센트럴',l2:'재팬타운',m:'재팬타운 일본 커피 문화 SF Only'},
+{n:'Arsicault Bakery',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['☕카페·디저트'],cu:['🇫🇷프렌치'],st:4,mn:'버터 크루아상, 갈레트 데 루아, 아몬드 크루아상',g:4.6,p:'$25~40',l1:'⑤ 센트럴',l2:'리치몬드',m:'SF 최고 크루아상'},
+{n:'Outerlands',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🥚브런치·아침','🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'더치 팬케이크, 모닝번, 시즌 에그 디쉬',g:4.4,p:'$90~130',l1:'⑤ 센트럴',l2:'아우터선셋',m:'빕구르망, 개 동반 야외석 가능'},
+{n:'Salt & Straw',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'허니 라벤더, 씨솔트+카라멜 리본, 시즌 한정 맛',g:4.5,p:'$30~45',l1:'⑤ 센트럴',l2:'헤이즈밸리',m:'독특한 계절 아이스크림, 셋 다'},
+{n:'Fiorella',tg:['🏠현지인맛집'],fo:['🍕피자'],cu:['🇮🇹이탈리안'],st:3,mn:'버라타 마르게리타, 미트볼, 리가토니니 볼로네즈',g:4.4,p:'$90~130',l1:'⑤ 센트럴',l2:'리치몬드',m:"Tony's·Cotogna 있으면 우선순위 낮음"},
+{n:'High Treason',tg:['💈힙플','🔥최근뜨는곳'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:4,mn:'내추럴와인, 하와이안 퓨전 안주, 샤르큐트리 보드',g:4.5,p:'$90~130',l1:'⑤ 센트럴',l2:'헤이즈밸리',m:'헤이즈밸리 히든젬 내추럴와인바'},
+{n:'Marufuku Ramen',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['🍜면류'],cu:['🇯🇵일식'],st:5,mn:'하카타 돈코츠 라멘, 치킨 파이탄 라멘, 카라아게',g:4.6,p:'$60~90',l1:'⑤ 센트럴',l2:'재팬타운',m:'SF 최고 라멘, 20시간 끓인 돈코츠'},
+{n:'Daeho Kalbijjim',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['🥩고기요리','🍽정식·코스'],cu:['🇰🇷한식'],st:5,mn:'치즈 갈비찜 블로우토치, 갈비 비빔밥, 설렁탕',g:4.6,p:'$100~150',l1:'⑤ 센트럴',l2:'재팬타운',m:'치즈 블로우토치 갈비찜 SF Only, 줄 2시간 각오'},
+{n:'Oma SF Station',tg:['💈힙플','🔥최근뜨는곳'],fo:['🍽정식·코스'],cu:['🇯🇵일식'],st:3,mn:'8코스 오마카세 $95~165, 미소 블랙코드, 유니+이쿠라',g:4.5,p:'$290~500',l1:'⑤ 센트럴',l2:'재팬타운',m:'재팬타운 8석 오마카세, Showa 있으면 굳이'},
+{n:'Seoul Garden',tg:['🏠현지인맛집'],fo:['🥩고기요리','🍽정식·코스'],cu:['🇰🇷한식'],st:3,mn:'숯불 삼겹살, 군만두(준), 부대찌개, 프라이드 치킨',g:4.3,p:'$100~150',l1:'⑤ 센트럴',l2:'재팬타운',m:'이정후 사진 걸린 한식, Daeho·Um Ma 우선'},
+{n:'Showa',tg:['💈힙플','🔥최근뜨는곳'],fo:['🍽정식·코스'],cu:['🇯🇵일식'],st:5,mn:'12코스 카츠 오마카세 $150, 참치 카츠+타르타르 래터스랩',g:4.7,p:'$450~550',l1:'⑤ 센트럴',l2:'소마',m:'카츠 오마카세 세계 유일, 30일 전 Tock 예약'},
+{n:'Clement Street 딤섬 탐방',tg:['🏠현지인맛집'],fo:['🥟만두·딤섬'],cu:['🇨🇳중식'],st:4,mn:'새우 하갈, 찹쌀 로마이가이, 에그 타르트',g:4.2,p:'$50~80',l1:'⑤ 센트럴',l2:'리치몬드',m:'SF 뉴차이나타운 현지인 딤섬, 관광객 없음'},
+{n:'Kabuki Springs & Spa',tg:['🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🇯🇵일식'],st:4,mn:'온천 입욕, 스팀룸, 사우나',g:4.4,p:'$75~120',l1:'⑤ 센트럴',l2:'재팬타운',m:'재팬타운 50년 역사 온천 SF Only 체험'},
+{n:'Trick Dog',tg:['💈힙플','🏠현지인맛집'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:5,mn:'시즌 테마 칵테일 (매 시즌 교체), 바 스낵',g:4.4,p:'$80~120',l1:'⑤ 센트럴',l2:'미션',m:'창의적 테마 칵테일 SF 칵테일 문화 상징'},
+{n:'Ritual Coffee Roasters',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'다이렉트트레이드 에스프레소, 플랫화이트, 시즌 푸어오버',g:4.4,p:'$25~40',l1:'⑤ 센트럴',l2:'미션',m:'미션 스페셜티 커피 개척자'},
+{n:'Rose Pizzeria Richmond',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍕피자','🍷바·음료'],cu:['🇮🇹이탈리안'],st:3,mn:'버라타+갈릭콘핏 피자, 펜넬소시지 피자, 내추럴와인',g:4.5,p:'$90~130',l1:'⑤ 센트럴',l2:'리치몬드',m:'리치몬드 신규, 얇은 크러스트 피자'},
+{n:'Um Ma',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🇰🇷한식'],st:4,mn:'김치찌개, 갈비찜, 순두부, 반찬 셀렉션',g:4.5,p:'$90~130',l1:'⑤ 센트럴',l2:'필모어',m:'빕구르망 SF 유일 한식 미슐랭'},
+{n:'Farmhouse Kitchen Thai',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🌏아시안퓨전'],st:4,mn:'팟타이, 마사만 커리, 카오니야우 마무앙',g:4.5,p:'$90~130',l1:'⑤ 센트럴',l2:'필모어',m:'빕구르망, 정통 타이 가정식'},
+{n:'Savor',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🥚브런치·아침'],cu:['🇺🇸미국식'],st:3,mn:'에그 베네딕트, 프렌치토스트, 스크램블 플레이트',g:4.4,p:'$75~110',l1:'⑤ 센트럴',l2:'노에밸리',m:'빕구르망, 브런치 중 우선순위 낮음'},
+{n:'Dumpling Home',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🥟만두·딤섬'],cu:['🇨🇳중식'],st:4,mn:'딤섬 모둠, 완탕 수프, 홈메이드 슈자오',g:4.5,p:'$60~90',l1:'⑤ 센트럴',l2:'헤이즈밸리',m:'빕구르망 수제 만두 전문'},
+{n:'Wako',tg:['🏠현지인맛집','💈힙플'],fo:['🍽정식·코스'],cu:['🇯🇵일식'],st:4,mn:'오마카세 #1 $95 / #2 $135, 연어+유즈코쇼',g:4.6,p:'$290~410',l1:'⑤ 센트럴',l2:'이너선셋',m:'합리적 오마카세, 이너선셋 숨은 명소'},
+{n:'Turquaz',tg:['🔥최근뜨는곳','💈힙플'],fo:['☕카페·디저트'],cu:['🌍중동·지중해'],st:4,mn:'12종 바클라바, 피스타치오 바클라바, 터키식 덤플링',g:4.6,p:'$50~80',l1:'⑤ 센트럴',l2:'리치몬드',m:'2025 SF 베스트 뉴 레스토랑, 바클라바 전문'},
+{n:'Konbini',tg:['🔥최근뜨는곳','💈힙플'],fo:['☕카페·디저트'],cu:['🇯🇵일식'],st:3,mn:'오니기리 (미소연어), 타이완 도시락, 말차 드링크',g:4.5,p:'$25~50',l1:'⑤ 센트럴',l2:'미션',m:'아시안 편의점 테이크아웃, 신기하지만 단출'},
+{n:'Kissaten Hifi',tg:['🔥최근뜨는곳','💈힙플'],fo:['☕카페·디저트'],cu:['🇯🇵일식'],st:4,mn:'바나나 쿠에 라떼, 에스프레소, 1950년대 재즈 LP',g:4.6,p:'$25~40',l1:'⑤ 센트럴',l2:'이너선셋',m:'LP 재즈+커피, SF 2026 트렌딩 카페'},
+{n:'Suppenkuche',tg:['🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🌎기타'],st:3,mn:'슈니첼, 사워크라우트, 독일 드래프트 맥주',g:4.4,p:'$100~150',l1:'⑤ 센트럴',l2:'헤이즈밸리',m:'헤이즈밸리 독일식, SF 유일급'},
+{n:'Verve Coffee Roasters',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:3,mn:'에스프레소, 싱글오리진 푸어오버',g:4.4,p:'$25~40',l1:'⑤ 센트럴',l2:'헤이즈밸리',m:'산타크루즈 발 스페셜티 카페, 우선순위 낮음'},
+{n:'La Taqueria',tg:['🏠현지인맛집'],fo:['🌮타코·부리토'],cu:['🇲🇽멕시칸'],st:5,mn:'카르니타스 타코, 미션 부리토, 칠리 살사',g:4.4,p:'$30~50',l1:'⑥ 미션·카스트로',l2:'미션',m:'미션 부리토 원조 SF Only',w:true},
+{n:'El Farolito',tg:['🏠현지인맛집'],fo:['🌮타코·부리토'],cu:['🇲🇽멕시칸'],st:4,mn:'알 파스토르 타코, 슈프림 부리토, 치즈 퀘사디야',g:4.3,p:'$25~45',l1:'⑥ 미션·카스트로',l2:'미션',m:'새벽 3시까지, SF 야식 성지, 현금만'},
+{n:'Rintaro',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🍷바·음료','🍽정식·코스'],cu:['🇯🇵일식'],st:4,mn:'야키토리 모리아와세, 냉두부 스페셜, 사케 셀렉션',g:4.6,p:'$150~200',l1:'⑥ 미션·카스트로',l2:'미션',m:'빕구르망, 목조 이자카야 SF Only 분위기'},
+{n:'Stonemill Matcha',tg:['💈힙플','🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇯🇵일식'],st:3,mn:'뉴 매치 라떼, 아이스 호지차, 말차 소프트 크림',g:4.4,p:'$25~40',l1:'⑥ 미션·카스트로',l2:'미션',m:'진한 말차 전문, Best Boy Electric 우선'},
+{n:'Pinhole Coffee',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'코르타도, 에스프레소 토닉, 로컬 패스트리',g:4.6,p:'$20~35',l1:'⑥ 미션·카스트로',l2:'버널하이츠',m:'버널하이츠 커뮤니티 카페 SF Only 동네 경험'},
+{n:'Jilli',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍷바·음료','🍽정식·코스'],cu:['🇰🇷한식'],st:4,mn:'리가토니 김치 보드카, KFC 팝콘, 막걸리 셀렉션',g:4.5,p:'$90~130',l1:'⑥ 미션·카스트로',l2:'미션',m:'SF 최초 막걸리 바 SF Only'},
+{n:'Bar Part Time',tg:['💈힙플','🔥최근뜨는곳'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:4,mn:'내추럴 와인, 치킨 팅가 타코, 샤르큐트리',g:4.4,p:'$80~120',l1:'⑥ 미션·카스트로',l2:'미션',m:'디스코볼+바이닐, 케이번스, 미션 최고 와인바'},
+{n:'Fat Cat SF',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:3,mn:'베트남 팝업 디쉬, 내추럴 와인',g:4.4,p:'$80~120',l1:'⑥ 미션·카스트로',l2:'미션',m:'2026 신규 검증 부족'},
+{n:'Cellarmaker House of Pizza',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['🍕피자','🍷바·음료'],cu:['🇮🇹이탈리안','🇺🇸미국식'],st:4,mn:'페페로니 피자, 크리스피 피자, 크래프트 IPA',g:4.5,p:'$80~110',l1:'⑥ 미션·카스트로',l2:'미션',m:'크래프트맥주+나폴리피자, 현지인 강력 픽'},
+{n:'El Buen Comer',tg:['🏠현지인맛집','💈힙플'],fo:['🍽정식·코스'],cu:['🇲🇽멕시칸'],st:4,mn:'엔칠라다, 과이사도 타코, 소페스',g:4.6,p:'$60~90',l1:'⑥ 미션·카스트로',l2:'버널하이츠',m:'La Cocina 출신 이사벨 가정식 멕시칸'},
+{n:"Piqueo's",tg:['🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🌎기타'],st:3,mn:'로모 살타도, 세비체 클라시코, 피스코 사워',g:4.5,p:'$90~130',l1:'⑥ 미션·카스트로',l2:'버널하이츠',m:'버널 페루 맛집, SF 특색 약함'},
+{n:"Mitchell's Ice Cream",tg:['🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'마카푸노 코코넛, 히비스커스, 아보카도 아이스크림',g:4.6,p:'$20~35',l1:'⑥ 미션·카스트로',l2:'미션',m:'아시안 맛 아이스크림 SF Only, 밤 11시까지'},
+{n:'Royal Cuckoo',tg:['🏠현지인맛집','💈힙플'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:4,mn:'버번, 크래프트맥주, 다이키리',g:4.4,p:'$50~80',l1:'⑥ 미션·카스트로',l2:'버널하이츠',m:'오르간 밴드 라이브 바 SF Only 바 문화'},
+{n:"Emmy's Spaghetti Shack",tg:['🏠현지인맛집'],fo:['🍜면류','🍽정식·코스'],cu:['🇮🇹이탈리안'],st:3,mn:'미트볼 스파게티, 카초에페페, 라자냐',g:4.3,p:'$90~130',l1:'⑥ 미션·카스트로',l2:'버널하이츠',m:'버널 이탈리안, 이탈리안 중 우선순위 낮음'},
+{n:'El Rio',tg:['🏠현지인맛집','💈힙플'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:3,mn:'칵테일, 크래프트맥주, 뒷마당 파티',g:4.2,p:'$40~70',l1:'⑥ 미션·카스트로',l2:'미션',m:'퀴어 프렌들리 뒷마당 바'},
+{n:'Flour + Water Pizzeria',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['🍕피자'],cu:['🇮🇹이탈리안'],st:4,mn:'카초에페페 피자, 마르게리타, 시즌 피자',g:4.5,p:'$80~120',l1:'⑥ 미션·카스트로',l2:'미션',m:'로마 스타일 피자, 미션 현지인 픽'},
+{n:'Linea Caffe',tg:['🏠현지인맛집','💈힙플'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'오가닉 에스프레소, 살티드 메이플 라떼',g:4.5,p:'$20~35',l1:'⑥ 미션·카스트로',l2:'미션',m:'Food&Wine 미국 11대 인디 커피숍'},
+{n:'Verjus',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍷바·음료','🍽정식·코스'],cu:['🇫🇷프렌치'],st:4,mn:'부르생 오믈렛, 파테앙크루트, 덕 콩피+페인 페르뒤',g:4.6,p:'$120~180',l1:'⑥ 미션·카스트로',l2:'미션',m:'2025 SF 베스트 뉴 레스토랑, 캔들라이트 와인바'},
+{n:'La Ciccia',tg:['🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🇮🇹이탈리안'],st:4,mn:'뇨케티 사르디 (토마토+사프란), 판치에타 구이',g:4.6,p:'$130~180',l1:'⑥ 미션·카스트로',l2:'노에밸리',m:'사르디니아 전통 SF 유일, 노에밸리 숨은 명소'},
+{n:'El Mil Amores',tg:['🔥최근뜨는곳','💈힙플'],fo:['🥚브런치·아침','🌮타코·부리토'],cu:['🇲🇽멕시칸'],st:4,mn:'CDMX 칠라킬레+콘카 프렌치토스트+에그, 오후 5시까지',g:4.5,p:'$70~100',l1:'⑥ 미션·카스트로',l2:'미션',m:'멕시코시티 카페 스타일 브런치'},
+{n:'Anchor Oyster Bar',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🐟씨푸드'],cu:['🇺🇸미국식'],st:4,mn:'반각 굴 모둠, 굴 씨오피노, 가리비 구이',g:4.5,p:'$100~150',l1:'⑥ 미션·카스트로',l2:'카스트로',m:'빕구르망, 카스트로 굴 바'},
+{n:'Dandelion Chocolate',tg:['💈힙플','🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'싱글오리진 핫초콜릿, 초콜릿 바, 카카오 닙스 라떼',g:4.5,p:'$35~55',l1:'⑥ 미션·카스트로',l2:'미션',m:'빈투바 초콜릿+카페 SF Only 공장투어 가능'},
+{n:'Dalida',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍽정식·코스'],cu:['🌍중동·지중해'],st:4,mn:'문어 토스타다+로컬시트러스, 던지니스크랩+사워도우토르티야',g:4.6,p:'$130~180',l1:'⑥ 미션·카스트로',l2:'미션',m:'중동+캘리포니안 퓨전, 2025 히트리스트'},
+{n:'Woods Lowside',tg:['🔥최근뜨는곳','💈힙플'],fo:['🌮타코·부리토','🍷바·음료'],cu:['🇲🇽멕시칸','🇺🇸미국식'],st:3,mn:'치킨 팅가 타코, 칠드레드와인',g:4.4,p:'$70~100',l1:'⑥ 미션·카스트로',l2:'미션',m:'타코+레드와인, Bar Part Time 있으면 굳이'},
+{n:'Agrodolce Provisions',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍷바·음료','🍽정식·코스'],cu:['🇮🇹이탈리안'],st:3,mn:'마리사 초콜릿 케이크 포투, 안티파스토 보드',g:4.5,p:'$100~150',l1:'⑥ 미션·카스트로',l2:'소마',m:'신규 검증 부족'},
+{n:'4505 Burgers & BBQ',tg:['🏠현지인맛집'],fo:['🍔버거·샌드위치','🥩고기요리'],cu:['🇺🇸미국식'],st:4,mn:'스매시버거, 슬로우쿡 브리스킷, 포크립',g:4.4,p:'$70~100',l1:'⑥ 미션·카스트로',l2:'미션',m:'미션 수제 버거+BBQ 로컬 픽'},
+{n:'Mili Wine Bar',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:3,mn:'내추럴 와인, 샤르큐트리 보드',g:4.5,p:'$80~120',l1:'⑥ 미션·카스트로',l2:'미션',m:'미션 히든젬 와인바, Verjus·Bar Part Time 우선'},
+{n:"Rikki's Bar",tg:['🔥최근뜨는곳','💈힙플'],fo:['🍷바·음료'],cu:['🇺🇸미국식'],st:2,mn:'맥주, 칵테일, 버터윙',g:4.3,p:'$50~80',l1:'⑥ 미션·카스트로',l2:'카스트로',m:'카스트로 퀴어 스포츠바, 신규 검증 부족'},
+{n:'Outerlands 선셋점',tg:['🌟빕구르망','🏠현지인맛집'],fo:['🥚브런치·아침','🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'더치 팬케이크, 모닝번, 담요 제공 야외석',g:4.4,p:'$90~130',l1:'⑦ SF 사우스',l2:'아우터선셋',m:'빕구르망, 선박 인테리어, 개 동반 야외 가능'},
+{n:'Old Mandarin Islamic',tg:['🏠현지인맛집'],fo:['🍜면류','🍽정식·코스'],cu:['🇨🇳중식'],st:4,mn:'양고기 덤플링, 양갈비, 베이징 스타일 핫팟',g:4.5,p:'$60~90',l1:'⑦ SF 사우스',l2:'아우터선셋',m:'할랄 북경요리 SF 유일, 커민 양고기'},
+{n:'Gialina',tg:['🏠현지인맛집'],fo:['🍕피자'],cu:['🇮🇹이탈리안'],st:4,mn:'계절 채소 피자, 파르마 프로슈토 피자',g:4.5,p:'$80~120',l1:'⑦ SF 사우스',l2:'글렌파크',m:'글렌파크 현지인 극찬 나폴리 피자'},
+{n:'Destination Baking Co.',tg:['🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:3,mn:'크루아상, 스콘, 계절 타르트',g:4.5,p:'$25~40',l1:'⑦ SF 사우스',l2:'글렌파크',m:'글렌파크 동네 베이커리, Arsicault·Tartine 우선'},
+{n:'Black Jet Baking',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'브렉퍼스트 샌드위치, 코피케이크, 시즌 쿠키',g:4.6,p:'$25~40',l1:'⑦ SF 사우스',l2:'버널하이츠',m:'버널 명소 베이커리, 선셋 2호점 2026 하반기 오픈 예정'},
+{n:'Two Pitchers',tg:['🔥최근뜨는곳','💈힙플'],fo:['🍺브루어리·바'],cu:['🇺🇸미국식'],st:3,mn:'라들러 ($3 파인트), 스프리츠, 와인',g:4.4,p:'$50~80',l1:'⑦ SF 사우스',l2:'아우터선셋',m:'아우터선셋 신규 브루어리, Fieldwork 있으면 굳이'},
+{n:'Andytown Coffee Roasters',tg:['🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'스노위 플로버 (시그니처), 싱글오리진 푸어오버, 시즌 라떼',g:4.5,p:'$25~40',l1:'⑦ SF 사우스',l2:'아우터선셋',m:'SF 로컬 로스터리, 스노위 플로버 SF Only'},
+{n:'7 Mile House',tg:['🏠현지인맛집'],fo:['🍷바·음료','🍽정식·코스'],cu:['🇺🇸미국식'],st:3,mn:'버거, 이탈리안 홈스타일, 필리핀 요리, 라이브 뮤직',g:4.2,p:'$50~80',l1:'⑦ SF 사우스',l2:'비지타시온밸리',m:'1858년 개업 역사 펍, 접근성 낮음'},
+{n:'Tadaima',tg:['🔥최근뜨는곳','🏠현지인맛집'],fo:['☕카페·디저트','🍽정식·코스'],cu:['🇯🇵일식'],st:4,mn:'오니기리 (미소연어), 말차 음료, 일식 브런치',g:4.5,p:'$35~55',l1:'⑦ SF 사우스',l2:'이너선셋',m:'이너선셋 Yelp Top10, 오니기리 전문'},
+{n:'Khao Tiew',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['🍜면류','🍽정식·코스'],cu:['🌏아시안퓨전'],st:4,mn:'보트누들, 팟씨유, 타이식 코코넛 카레',g:4.5,p:'$60~90',l1:'⑦ SF 사우스',l2:'이너선셋',m:'Yelp SF Top10, 이너선셋 진짜 타이 맛집'},
+{n:'Song Wat',tg:['🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🌏아시안퓨전'],st:4,mn:'가이양 (그릴드 치킨), 솜탐, 카오만가이',g:4.5,p:'$60~90',l1:'⑦ SF 사우스',l2:'아우터선셋',m:'Yelp SF Top10, 아우터선셋 타이 소울푸드'},
+{n:'Beit Rima',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['🍽정식·코스'],cu:['🌍중동·지중해'],st:4,mn:'훔무스+피타, 파라펠, 그릴드 라임치킨',g:4.6,p:'$70~100',l1:'⑦ SF 사우스',l2:'이너선셋',m:'Yelp SF Top10, 이너선셋 레바논 맛집'},
+{n:'Kukje Bakery',tg:['🔥최근뜨는곳','💈힙플'],fo:['☕카페·디저트'],cu:['🇰🇷한식','🇫🇷프렌치'],st:3,mn:'마차 스콘, 커피번, 아몬드 크루아상',g:4.5,p:'$25~40',l1:'⑦ SF 사우스',l2:'데일리시티',m:'데일리시티, 접근성 낮음'},
+{n:'Sausalito Seahorse',tg:['🏠현지인맛집'],fo:['🐟씨푸드','🍷바·음료'],cu:['🇮🇹이탈리안'],st:3,mn:'파스타, 로컬 씨푸드, 라이브 밴드',g:4.2,p:'$90~130',l1:'근교 (페리)',l2:'소살리토',m:'페리 30분, 수·목 휴무'},
+{n:'Chez Panisse Café',tg:['⭐미슐랭스타','🏠현지인맛집'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:4,mn:'데일리 체인지 리가토니, 로스트 치킨, 시즌 코스',g:4.5,p:'$200~300',l1:'근교 (BART)',l2:'버클리',m:'팜투테이블 원조 전설, BART 30분, 예약 1~2달 전'},
+{n:'Homeroom',tg:['🏠현지인맛집','💈힙플'],fo:['🍽정식·코스'],cu:['🇺🇸미국식'],st:3,mn:'클래식 맥앤치즈, 브라운버터+파르마산',g:4.4,p:'$70~100',l1:'근교 (BART)',l2:'오클랜드',m:'맥앤치즈 전문, 이동 대비 약함'},
+{n:'Philz Coffee',tg:['🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:3,mn:'민트 모히토 커피, 베터댄섹스 커피',g:4.3,p:'$25~40',l1:'근교 (BART)',l2:'버클리',m:'SF 발 체인 발상지, SF 내 카페 우선'},
+{n:'Bombera',tg:['🔥최근뜨는곳','⭐미슐랭스타'],fo:['🍽정식·코스'],cu:['🇲🇽멕시칸'],st:4,mn:'라임+갈릭 마리네이드 로스트 치킨, 칠라킬레',g:4.6,p:'$100~150',l1:'근교 (BART)',l2:'오클랜드',m:'미슐랭 1스타, 소방서 개조, 오클랜드'},
+{n:'Sisterita',tg:['🏠현지인맛집','🔥최근뜨는곳'],fo:['🌮타코·부리토'],cu:['🇲🇽멕시칸'],st:3,mn:'버터치킨 부리토, 모레 인첼라다',g:4.5,p:'$50~80',l1:'근교 (BART)',l2:'오클랜드',m:'Yelp SF Top10, 오클랜드 이동 대비 약함'},
+{n:'Wrecking Ball Coffee 오클랜드',tg:['🏠현지인맛집'],fo:['☕카페·디저트'],cu:['🇺🇸미국식'],st:2,mn:'시그니처 에스프레소, 아이스 라떼',g:4.4,p:'$25~40',l1:'근교 (BART)',l2:'오클랜드',m:'BART 30분, SF 내 더 좋은 카페 많음'},
+{n:'Nobu Palo Alto',tg:['🔥최근뜨는곳'],fo:['🍽정식·코스'],cu:['🇯🇵일식'],st:3,mn:'노부 랍스터 롤, 블랙코드 미소, 와규 타르타르',g:4.4,p:'$200~280',l1:'근교 (Caltrain)',l2:'팰로알토',m:'실리콘밸리 파워 다이닝, SF 내 일식 우선'},
+{n:'Petiscos',tg:['🌟빕구르망'],fo:['🍽정식·코스'],cu:['🌎기타'],st:4,mn:'이베리안 초리조 올리브, 바칼랴우 크로켓, 상그리아',g:4.5,p:'$90~130',l1:'근교 (Caltrain)',l2:'산호세',m:'빕구르망, 포르투갈 타파스 산호세 유일'},
+{n:'Oxbow Public Market',tg:['🏠현지인맛집'],fo:['🍽정식·코스','☕카페·디저트'],cu:['🇺🇸미국식'],st:4,mn:'나파 굴, 장인 치즈, 로컬 아이스크림',g:4.4,p:'$60~100',l1:'근교 (렌트카)',l2:'나파',m:'나파 장인 식품 집결, 와이너리 동선 완벽'},
+{n:"Old Fisherman's Grotto",tg:['🏠현지인맛집'],fo:['🐟씨푸드'],cu:['🇺🇸미국식'],st:3,mn:'씨오피노, 던지니스 크랩 플레이트',g:4.3,p:'$120~170',l1:'근교 (렌트카)',l2:'몬터레이',m:'몬터레이 부두 클래식 씨푸드'},
+];
+
+const LOC_ORDER=['① 미션베이·소마','② 다운타운 코어','③ 워터프론트','④ 노스SF','⑤ 센트럴','⑥ 미션·카스트로','⑦ SF 사우스','근교 (페리)','근교 (BART)','근교 (Caltrain)','근교 (렌트카)'];
+const TAG_CLS={'🌟빕구르망':'tag-bib','⭐미슐랭스타':'tag-star','🔥최근뜨는곳':'tag-hot','🏠현지인맛집':'tag-local','💈힙플':'tag-hip'};
+const ALL_TAGS=['🌟빕구르망','⭐미슐랭스타','🔥최근뜨는곳','🏠현지인맛집','💈힙플'];
+const ALL_FORMS=[...new Set(D.flatMap(d=>d.fo))].sort();
+const ALL_CULTS=[...new Set(D.flatMap(d=>d.cu))].sort();
+
+const sel={tag:new Set(),form:new Set(),cult:new Set(),loc1:new Set(),loc2:new Set(),star:new Set()};
+let sv='',openDD=null;
+
+function getLoc2(l1){const src=l1.size?D.filter(d=>l1.has(d.l1)):D;return[...new Set(src.map(d=>d.l2))].sort();}
+function matches(d){
+  if(sel.star.size&&![...sel.star].some(s=>d.st===parseInt(s)))return false;
+  if(sel.tag.size&&![...sel.tag].some(t=>d.tg.includes(t)))return false;
+  if(sel.form.size&&![...sel.form].some(f=>d.fo.includes(f)))return false;
+  if(sel.cult.size&&![...sel.cult].some(c=>d.cu.includes(c)))return false;
+  if(sel.loc1.size&&!sel.loc1.has(d.l1))return false;
+  if(sel.loc2.size&&!sel.loc2.has(d.l2))return false;
+  if(sv){const h=(d.n+d.fo.join('')+d.cu.join('')+d.mn+d.m+d.l1+d.l2).toLowerCase();if(!h.includes(sv))return false;}
+  return true;
+}
+function buildDD(id,opts,selSet,onT){
+  const dd=document.getElementById('dd-'+id);dd.innerHTML='';
+  opts.forEach(opt=>{
+    const div=document.createElement('div');div.className='ms-opt'+(selSet.has(opt)?' sel':'');
+    div.innerHTML='<span class="ms-chk">'+(selSet.has(opt)?'✓':'')+'</span><span>'+opt+'</span>';
+    div.onclick=e=>{e.stopPropagation();onT(opt);};dd.appendChild(div);
+  });
+  const clr=document.createElement('div');clr.className='ms-clr';clr.textContent='전체 선택 해제';
+  clr.onclick=e=>{e.stopPropagation();selSet.clear();afterChange(id);};dd.appendChild(clr);
+}
+function buildAll(){
+  buildDD('tag',ALL_TAGS,sel.tag,o=>toggle('tag',o));
+  buildDD('form',ALL_FORMS,sel.form,o=>toggle('form',o));
+  buildDD('cult',ALL_CULTS,sel.cult,o=>toggle('cult',o));
+  buildDD('loc1',LOC_ORDER,sel.loc1,o=>toggle('loc1',o));
+  buildDD('loc2',getLoc2(sel.loc1),sel.loc2,o=>toggle('loc2',o));
+  updateBtns();updateStar();
+}
+function toggle(id,opt){sel[id].has(opt)?sel[id].delete(opt):sel[id].add(opt);afterChange(id);}
+function afterChange(id){if(id==='loc1'){const v=new Set(getLoc2(sel.loc1));sel.loc2=new Set([...sel.loc2].filter(x=>v.has(x)));}buildAll();render();}
+function updateBtns(){
+  [['tag','태그'],['form','형태'],['cult','문화권'],['loc1','1차 구역'],['loc2','2차 동네']].forEach(([id,lb])=>{
+    const btn=document.getElementById('btn-'+id);
+    const lbl=document.getElementById('lbl-'+id);
+    if(!btn||!lbl)return;
+    const s=sel[id];let badge=btn.querySelector('.ms-badge');
+    if(!s.size){lbl.textContent=lb;if(badge)badge.remove();btn.classList.remove('active');}
+    else{lbl.textContent=s.size===1?[...s][0]:lb;if(!badge){badge=document.createElement('span');badge.className='ms-badge';btn.insertBefore(badge,btn.querySelector('.arr'));}badge.textContent=s.size;btn.classList.add('active');}
+  });
+}
+function updateStar(){document.querySelectorAll('.sb').forEach(b=>b.classList.toggle('on',sel.star.has(b.dataset.s)));}
+document.querySelectorAll('.sb').forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.s;sel.star.has(s)?sel.star.delete(s):sel.star.add(s);updateStar();render();}));
+function toggleDD(id){
+  const dd=document.getElementById('dd-'+id),btn=document.getElementById('btn-'+id);
+  if(openDD&&openDD!==id){const od=document.getElementById('dd-'+openDD),ob=document.getElementById('btn-'+openDD);od&&od.classList.remove('open');ob&&ob.classList.remove('open');}
+  const io=dd.classList.contains('open');dd.classList.toggle('open',!io);btn.classList.toggle('open',!io);openDD=io?null:id;
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.ms')){document.querySelectorAll('.ms-dd.open').forEach(d=>d.classList.remove('open'));document.querySelectorAll('.ms-btn.open').forEach(b=>b.classList.remove('open'));openDD=null;}});
+function doSearch(v){sv=v.toLowerCase();render();}
+function resetAll(){sel.tag.clear();sel.form.clear();sel.cult.clear();sel.loc1.clear();sel.loc2.clear();sel.star.clear();sv='';document.querySelector('.si').value='';buildAll();render();}
+function starH(n){
+  const cls=['','','s3','s4','s5'];const col=cls[n]||'';
+  return'<div class="stars">'+Array.from({length:5},(_,i)=>'<span class="s '+(i<n?col:'')+'" style="color:'+(i<n?(n===5?'var(--star5)':n===4?'var(--star4)':'var(--star3)'):'var(--border2)')+'">★</span>').join('')+'</div>';
+}
+function render(){
+  const vis=D.filter(matches);
+  document.getElementById('cs').textContent=vis.length;
+  document.getElementById('ct').textContent=D.length;
+  const grps={};vis.forEach(d=>{if(!grps[d.l1])grps[d.l1]=[];grps[d.l1].push(d);});
+  const con=document.getElementById('content');con.innerHTML='';
+  if(!vis.length){con.innerHTML='<div class="no-r">검색 결과가 없습니다.</div>';return;}
+  LOC_ORDER.forEach(loc=>{
+    const items=grps[loc];if(!items)return;
+    const sec=document.createElement('div');sec.className='section';
+    sec.innerHTML='<div class="sec-hdr"><span>'+(loc.includes('근교')?'🗺':'🏙')+'</span><span class="sec-title">'+loc+'</span><span class="sec-cnt">'+items.length+'개</span></div><div class="tbl"><table><thead><tr><th>★</th><th>이름</th><th style="width:50px"></th><th>형태</th><th>문화권</th><th>태그</th><th>대표메뉴</th><th>구글</th><th>💰3인</th><th>위치</th><th>메모</th></tr></thead><tbody></tbody></table></div>';
+    con.appendChild(sec);
+    const tb=sec.querySelector('tbody');
+    items.forEach(d=>{
+      const th=d.tg.map(t=>'<span class="tag '+(TAG_CLS[t]||'')+'">'+t+'</span>').join('');
+      const fh=d.fo.map(f=>'<span class="ct ct-f">'+f+'</span>').join('');
+      const ch=d.cu.map(c=>'<span class="ct ct-c">'+c+'</span>').join('');
+      const gc=d.g>=4.5?'var(--green)':d.g>=4.0?'var(--gold)':'var(--red)';
+      const wt=d.w?'<span class="warn">⚠️주의</span>':'';
+      const pt=d.pp?'<span class="popup-tag">📌팝업</span>':'';
+      const tr=document.createElement('tr');
+      const mapQ=encodeURIComponent(d.n+' San Francisco');
+      const mapUrl='https://maps.google.com/?q='+mapQ;
+      tr.innerHTML='<td>'+starH(d.st)+'</td><td class="td-name">'+d.n+wt+pt+'</td><td><a class="map-btn" href="'+mapUrl+'" target="_blank" rel="noopener">📍지도</a></td><td>'+fh+'</td><td>'+ch+'</td><td>'+th+'</td><td class="td-menu">'+d.mn+'</td><td class="td-g" style="color:'+gc+'">★ '+d.g+'</td><td class="td-price">'+d.p+'</td><td><span class="loc2t">'+d.l2+'</span></td><td class="td-memo">'+d.m+'</td>';
+      tb.appendChild(tr);
+    });
+  });
+}
+buildAll();render();
+</script>
+</body>
+</html>
